@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling and JavaScript</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: #e8f0f7; /* light blue-gray background */
+      color: #333;
+    }
+
+    /* Title / Header */
+    header {
+      background: linear-gradient(90deg, #673ab7, #512da8); /* purple gradient */
+      color: white;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    /* Menu buttons */
+    .menu {
+      margin: 20px 0;
+    }
+
+    .menu button {
+      margin: 10px;
+      padding: 12px 20px;
+      border: none;
+      background: #2196F3; /* blue */
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .menu button:hover {
+      background: #1976D2;
+    }
+
+    /* Sections */
+    section {
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 700px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: none; /* hidden by default */
+    }
+
+    #quizSection {
+      background: #fff3e0; /* light orange */
+    }
+
+    #apiSection {
+      background: #e8f5e9; /* light green */
+    }
+
+    h2 {
+      color: #2e7d32;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-question {
+      font-weight: bold;
+      margin-top: 15px;
+      color: #444;
+    }
+
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+
+    #result {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #d84315;
+    }
+
+    /* Buttons inside sections */
+    section button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    section button:hover {
+      background: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Advanced Styling and JavaScript 🚀
+  </header>
+
+  <!-- Buttons Menu -->
+  <div class="menu">
+    <button onclick="showSection('quizSection')">📝 Interactive Quiz</button>
+    <button onclick="showSection('apiSection')">😂 Random Joke API</button>
+  </div>
+
+  <!-- Quiz Section -->
+  <section id="quizSection">
+    <h2>Interactive Quiz</h2>
+    <div id="quiz"></div>
+    <button onclick="submitQuiz()">Submit Quiz</button>
+    <p id="result"></p>
+  </section>
+
+  <!-- API Section -->
+  <section id="apiSection">
+    <h2>Random Joke Generator</h2>
+    <button onclick="getJoke()">Get a Joke</button>
+    <p id="joke"></p>
+  </section>
+
+  <script>
+    // QUIZ DATA
+    const quizData = [
+      { question: "1. What is 2 + 2?", options: ["3", "4", "5"], answer: "4" },
+      { question: "2. Capital of France?", options: ["Berlin", "Paris", "Rome"], answer: "Paris" },
+      { question: "3. HTML stands for?", options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyperlinks and Text Markup Language"], answer: "Hyper Text Markup Language" },
+      { question: "4. Which language is used for styling web pages?", options: ["HTML", "CSS", "Python"], answer: "CSS" },
+      { question: "5. JavaScript can be used to?", options: ["Make webpages interactive", "Store data permanently", "Create databases"], answer: "Make webpages interactive" }
+    ];
+
+    // Load Quiz Questions
+    let quizHTML = "";
+    quizData.forEach((q, index) => {
+      quizHTML += `<p class="quiz-question">${q.question}</p>`;
+      q.options.forEach(opt => {
+        quizHTML += `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label>`;
+      });
+    });
+    document.getElementById("quiz").innerHTML = quizHTML;
+
+    // Quiz Submission
+    function submitQuiz() {
+      let score = 0;
+      quizData.forEach((q, index) => {
+        let answer = document.querySelector(`input[name="q${index}"]:checked`);
+        if (answer && answer.value === q.answer) {
+          score++;
+        }
+      });
+      document.getElementById("result").innerText = `🎉 You scored ${score}/${quizData.length}`;
+    }
+
+    // Fetch Joke API
+    async function getJoke() {
+      const response = await fetch("https://official-joke-api.appspot.com/random_joke");
+      const data = await response.json();
+      document.getElementById("joke").innerText = data.setup + " - " + data.punchline;
+    }
+
+    // Show/Hide Sections
+    function showSection(sectionId) {
+      document.getElementById("quizSection").style.display = "none";
+      document.getElementById("apiSection").style.display = "none";
+      document.getElementById(sectionId).style.display = "block";
+    }
+  </script>
+</body>
+</html>
+
+
